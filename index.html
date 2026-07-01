@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa História 🎬</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+/* Tela inicial */
+#start {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #000000, #1a1a1a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#start h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+#start button {
+    padding: 12px 25px;
+    font-size: 18px;
+    background: #ff4b6e;
+    border: none;
+    color: white;
+    border-radius: 10px;
+}
+
+/* Container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 500px;
+    text-align: center;
+    opacity: 0;
+    transition: 1s;
+}
+
+.fadeIn { opacity: 1; }
+
+h1 { font-size: 24px; }
+p { font-size: 18px; line-height: 1.6; }
+
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    background: #ff4b6e;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* estrelas */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%,100% {opacity:0;}
+    50% {opacity:1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Música YouTube escondida -->
+
+<iframe id="ytplayer" width="0" height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<!-- Tela inicial -->
+
+<div id="start">
+    <h1>Uma história pra você 💖</h1>
+    <button onclick="startStory()">Começar 🎬</button>
+</div>
+
+<!-- Conteúdo -->
+
+<div class="container" id="box">
+    <h1 id="titulo"></h1>
+    <p id="texto"></p>
+    <button onclick="next()">Continuar ❤️</button>
+</div>
+
+<script>
+const paginas = [
+{titulo:"21/06 ❤️", texto:"Foi nesse dia que tudo começou… sem aviso… mas mudou tudo."},
+
+{titulo:"Neném",
+texto:"Você apareceu na minha vida… e sem perceber… virou tudo pra mim."},
+
+{titulo:"Pituca 💖",
+texto:"Teu sorriso, teu jeito… cada detalhe teu foi me ganhando devagar."},
+
+{titulo:"Minha garota",
+texto:"Hoje você é meu lugar favorito… minha paz… meu tudo."},
+
+{titulo:"Saudade",
+texto:"Quando você não está… parece que falta algo em mim."},
+
+{titulo:"Promessa",
+texto:"Eu não prometo perfeição… mas prometo nunca desistir de nós."},
+
+{titulo:"Te vivo",
+texto:"Porque mais do que te amar… eu te vivo todos os dias."},
+
+{titulo:"Pra sempre?",
+texto:"Se depender de mim… isso aqui é só o começo."}
+];
+
+let i = 0;
+
+function startStory(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("box").classList.add("fadeIn");
+
+    // INICIA MÚSICA (Te Vivo)
+    document.getElementById("ytplayer").src =
+    "https://www.youtube.com/embed/dWpGsK8Md28?autoplay=1&loop=1&playlist=dWpGsK8Md28";
+
+    show();
+}
+
+function show(){
+    document.getElementById("titulo").innerText = paginas[i].titulo;
+    document.getElementById("texto").innerText = paginas[i].texto;
+}
+
+function next(){
+    i++;
+    if(i >= paginas.length){
+        final();
+        return;
+    }
+
+    document.getElementById("box").classList.remove("fadeIn");
+
+    setTimeout(()=>{
+        show();
+        document.getElementById("box").classList.add("fadeIn");
+    },400);
+}
+
+function final(){
+    document.getElementById("box").innerHTML =
+    "<h1>💌 Pra você</h1><p>Se você chegou até aqui…<br><br>é porque sentiu tudo isso comigo.<br><br><b>Desde 21/06…</b><br><br>minha vida nunca mais foi a mesma.<br><br>E eu só quero continuar escrevendo isso com você.<br><br><br>❤️ Eu te vivo, neném.<br>❤️ Eu te amo, pituca.<br>❤️ Minha garota.</p>";
+}
+
+/* estrelas */
+for(let s=0;s<120;s++){
+    let star = document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
